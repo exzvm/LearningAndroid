@@ -14,5 +14,15 @@
     <string name="painting">Painting</string>
     <string name="photography">Photography</string>
     <string name="tech">Tech</string>
+    <string name="automotive">Automotive</string>
+    <string name="biology">Biology</string>
+    <string name="ecology">Ecology</string>
+    <string name="engineering">Engineering</string>
+    <string name="finance">Finance</string>
+    <string name="geology">Geology</string>
+    <string name="history">History</string>
+    <string name="journalism">Journalism</string>
+    <string name="law">Law</string>
+    <string name="physics">Physics</string>
     <string name="associated_courses">%1$d courses</string>
 </resources>

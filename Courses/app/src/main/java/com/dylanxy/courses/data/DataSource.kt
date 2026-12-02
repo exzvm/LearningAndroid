@@ -18,6 +18,17 @@ object DataSource {
         Topic(R.string.music, 212, R.drawable.music),
         Topic(R.string.painting, 172, R.drawable.painting),
         Topic(R.string.photography, 321, R.drawable.photography),
-        Topic(R.string.tech, 118, R.drawable.tech)
+        Topic(R.string.tech, 118, R.drawable.tech),
+        // 补齐 drawable 中剩余的分类，课程数量取自官方 codelab 仓库
+        Topic(R.string.automotive, 30, R.drawable.automotive),
+        Topic(R.string.biology, 90, R.drawable.biology),
+        Topic(R.string.ecology, 28, R.drawable.ecology),
+        Topic(R.string.engineering, 67, R.drawable.engineering),
+        Topic(R.string.finance, 100, R.drawable.finance),
+        Topic(R.string.geology, 290, R.drawable.geology),
+        Topic(R.string.history, 189, R.drawable.history),
+        Topic(R.string.journalism, 96, R.drawable.journalism),
+        Topic(R.string.law, 58, R.drawable.law),
+        Topic(R.string.physics, 41, R.drawable.physics)
     )
 }
