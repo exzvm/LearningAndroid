@@ -6,7 +6,8 @@ plugins {
 android {
     namespace = "com.dylanxy.courses"
     compileSdk {
-        version = release(36) {
+        // 依赖 core-ktx 1.19.1 / lifecycle 2.11.0 要求 compileSdk 至少 37
+        version = release(37) {
             minorApiLevel = 1
         }
     }

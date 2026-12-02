@@ -14,4 +14,5 @@
     <string name="painting">Painting</string>
     <string name="photography">Photography</string>
     <string name="tech">Tech</string>
+    <string name="associated_courses">%1$d courses</string>
 </resources>
