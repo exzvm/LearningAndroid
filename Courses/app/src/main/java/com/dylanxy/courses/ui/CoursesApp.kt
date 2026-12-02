@@ -18,11 +18,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.dylanxy.courses.R
@@ -85,35 +87,45 @@ fun CourseCard(topic: Topic, modifier: Modifier = Modifier) {
         elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
         modifier = modifier
     ) {
-        Row {
+        // 文字在卡片内垂直居中，图片与文字视觉上更平衡
+        Row(verticalAlignment = Alignment.CenterVertically) {
             // 分类缩略图：纯装饰图片，contentDescription 置空，
-            // 无障碍阅读时只读分类名即可
+            // 无障碍阅读时只读分类名即可。
+            // 尺寸从 68dp 收到 52dp，把宽度让给文字列，
+            // 避免窄屏（约 354dp 宽）上 "Photography" 之类的长名称被截断
             Image(
                 painter = painterResource(topic.imageResourceId),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.size(width = 68.dp, height = 68.dp)
+                modifier = Modifier.size(52.dp)
             )
             Column {
-                // 分类名称，如 "Architecture"
+                // 分类名称，如 "Architecture"。
+                // 限制单行 + 省略号：名称长短不再影响卡片高度，
+                // 同一行的两张卡片因此能严格对齐
                 Text(
                     text = stringResource(topic.name),
                     style = MaterialTheme.typography.bodyMedium,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(
-                        top = 16.dp,
-                        start = 16.dp,
-                        end = 16.dp,
-                        bottom = 8.dp
+                        top = 12.dp,
+                        start = 6.dp,
+                        end = 6.dp,
+                        bottom = 4.dp
                     )
                 )
-                // 课程数量，如 "58 courses"；%1$d 由 courseCount 填充
+                // 课程数量，如 "58 courses"；%1$d 由 courseCount 填充。
+                // 同样限制单行，避免 "58" 和 "courses" 被拆成两行
                 Text(
                     text = stringResource(
                         R.string.associated_courses,
                         topic.courseCount
                     ),
                     style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.padding(start = 16.dp, end = 16.dp)
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(start = 6.dp, end = 6.dp, bottom = 12.dp)
                 )
             }
         }
