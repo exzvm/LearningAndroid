@@ -14,6 +14,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -115,18 +116,24 @@ fun CourseCard(topic: Topic, modifier: Modifier = Modifier) {
                         bottom = 4.dp
                     )
                 )
-                // 课程数量，如 "58 courses"；%1$d 由 courseCount 填充。
-                // 同样限制单行，避免 "58" 和 "courses" 被拆成两行
-                Text(
-                    text = stringResource(
-                        R.string.associated_courses,
-                        topic.courseCount
-                    ),
-                    style = MaterialTheme.typography.bodySmall,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                // 课程数量行：麦穗图标 + 数量，与上方分类名左对齐
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.padding(start = 6.dp, end = 6.dp, bottom = 12.dp)
-                )
+                ) {
+                    // ic_grain 只是装饰图标，数量信息由后面的数字文本承担，
+                    // 因此 contentDescription 置空，避免读屏重复播报
+                    Icon(
+                        painter = painterResource(R.drawable.ic_grain),
+                        contentDescription = null
+                    )
+                    Text(
+                        text = topic.courseCount.toString(),
+                        style = MaterialTheme.typography.labelMedium,
+                        maxLines = 1,
+                        modifier = Modifier.padding(start = 4.dp)
+                    )
+                }
             }
         }
     }
