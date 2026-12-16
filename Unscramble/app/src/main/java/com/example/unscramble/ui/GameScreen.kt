@@ -82,8 +82,9 @@ fun GameScreen(
         GameLayout(
             currentScrambledWord = gameUiState.currentScrambledWord,
             onUserGuessChanged = { gameViewModel.updateUserGuess(it) },
-            onKeyBoardDone = { },
+            onKeyBoardDone = { gameViewModel.checkUserGuess() },
             userGuess = gameViewModel.userGuess,
+            isGuessWrong = gameUiState.isGuessWordWrong,
             modifier = Modifier
                 .fillMaxWidth()
                 .wrapContentHeight()
@@ -99,7 +100,7 @@ fun GameScreen(
 
             Button(
                 modifier = Modifier.fillMaxWidth(),
-                onClick = { }
+                onClick = { gameViewModel.checkUserGuess() }
             ) {
                 Text(
                     text = stringResource(R.string.submit),
@@ -140,6 +141,7 @@ fun GameLayout(
     currentScrambledWord: String,
     onUserGuessChanged: (String) -> Unit,
     userGuess: String,
+    isGuessWrong: Boolean,
     onKeyBoardDone: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -184,8 +186,14 @@ fun GameLayout(
                     disabledContainerColor = colorScheme.surface,
                 ),
                 onValueChange = onUserGuessChanged,
-                label = { Text(stringResource(R.string.enter_your_word)) },
-                isError = false,
+                label = {
+                    if (isGuessWrong) {
+                        Text(stringResource(R.string.wrong_guess))
+                    } else {
+                        Text(stringResource(R.string.enter_your_word))
+                    }
+                },
+                isError = isGuessWrong,
                 keyboardOptions = KeyboardOptions.Default.copy(
                     imeAction = ImeAction.Done
                 ),
