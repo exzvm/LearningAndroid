@@ -103,6 +103,10 @@ fun CupcakeApp(
             composable(route = CupcakeScreen.Start.name) {
                 StartOrderScreen(
                     quantityOptions = DataSource.quantityOptions,
+                    onNextButtonClicked = { quantity: Int ->
+                        viewModel.setQuantity(quantity)
+                        navController.navigate(CupcakeScreen.Flavor.name)
+                    },
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(dimensionResource(R.dimen.padding_medium))
@@ -115,7 +119,9 @@ fun CupcakeApp(
                     subtotal = uiState.price,
                     //options = DataSource.flavors.map { id -> context.resources.getString(id) },
                     options = DataSource.flavors.map { id -> stringResource(id) },
-                    onSelectionChanged = { viewModel.setFlavor(it) },
+                    onSelectionChanged = { selectedFlavor -> viewModel.setFlavor(selectedFlavor) },
+                    onNextButtonClicked = { navController.navigate(CupcakeScreen.Pickup.name) },
+                    onCancelButtonClicked = {},
                     modifier = Modifier.fillMaxHeight()
                 )
             }
@@ -124,7 +130,9 @@ fun CupcakeApp(
                 SelectOptionScreen(
                     subtotal = uiState.price,
                     options = uiState.pickupOptions,
-                    onSelectionChanged = { viewModel.setDate(it) },
+                    onSelectionChanged = { selectedDate -> viewModel.setDate(selectedDate) },
+                    onNextButtonClicked = { navController.navigate(CupcakeScreen.Summary.name) },
+                    onCancelButtonClicked = {},
                     modifier = Modifier.fillMaxHeight()
                 )
             }
@@ -132,6 +140,10 @@ fun CupcakeApp(
             composable(route = CupcakeScreen.Summary.name) {
                 OrderSummaryScreen(
                     orderUiState = uiState,
+                    onCancelButtonClicked = {},
+                    onSendButtonClicked = { subject: String, summary: String ->
+
+                    },
                     modifier = Modifier.fillMaxHeight()
                 )
             }
